@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="cn.moyu.drawboard.forest" android:versionCode="6" android:versionName="1.3.1-forest">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <application android:allowBackup="false" android:label="墨羽画板·森林" android:icon="@drawable/mascot"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar" android:usesCleartextTraffic="false"
+        android:resizeableActivity="true" android:hardwareAccelerated="true">
+        <activity android:name="cn.moyu.drawboard.MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|keyboard|density|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

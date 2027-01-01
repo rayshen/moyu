@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ace9ea">
+<link rel="icon" href="icon.png">
+<title>墨羽画板</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="grove" aria-hidden="true"></div>
+<header>
+  <h1><button id="artist" aria-label="跟小浣熊学画画" title="跟小浣熊学画画"><img src="plush.webp" alt=""></button><span class="brand">墨羽画板</span></h1>
+  <nav>
+    <button data-mode="0" data-icon="pencil" class="on">自由画</button>
+    <button data-mode="1" data-icon="book">填色本</button>
+    <button data-mode="2" data-icon="wand">魔法画</button>
+    <button data-mode="3" data-icon="learn">跟着学</button>
+  </nav>
+  <div id="actions">
+    <button id="gallery" data-icon="gallery">我的作品</button>
+    <button id="save" data-icon="save">保存</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <button data-tool="brush" data-icon="brush" class="on">画笔</button>
+    <button data-tool="eraser" data-icon="eraser">橡皮</button>
+    <button data-tool="fill" data-icon="fill">填充</button>
+    <button data-tool="sticker" data-icon="sticker">贴纸</button>
+    <button data-tool="shape" data-icon="shape">形状</button>
+  </aside>
+  <div id="sketchbook">
+   <div id="rings" aria-hidden="true"></div>
+   <section id="sheet">
+    <canvas id="paper" aria-label="画纸"></canvas>
+    <div class="floats left">
+      <button id="undo" aria-label="撤销" disabled data-icon="undo"></button>
+      <button id="redo" aria-label="重做" disabled data-icon="redo"></button>
+    </div>
+    <button id="switcher" hidden></button>
+    <div class="floats right">
+      <button id="clear" aria-label="清空画纸" data-icon="trash"></button>
+      <button id="zoom" aria-label="专心画画" data-icon="expand"></button>
+    </div>
+    <button id="turn" aria-label="换画纸" title="换画纸"><span></span></button>
+    <button id="about" hidden aria-label="关于墨羽画板" title="关于墨羽画板"><span aria-hidden="true">i</span>关于</button>
+    <div id="rubber" hidden data-icon="eraser"></div>
+   </section>
+  </div>
+</main>
+<footer>
+  <div id="pens" role="group" aria-label="画笔类型"></div>
+  <div id="colors" role="group" aria-label="颜色"></div>
+  <div id="sizes" role="group" aria-label="粗细"></div>
+  <div id="rail" aria-hidden="true"></div>
+</footer>
+<dialog id="modal"><div class="title"><h2></h2><button data-icon="close" aria-label="关闭" id="close"></button></div><div id="content"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="icons.js"></script>
+<script src="studio.js"></script>
+<script src="pages.js"></script>
+<script src="paint.js"></script>
+<script src="learn.js"></script>
+<script src="app.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

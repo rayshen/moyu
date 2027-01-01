@@ -1,0 +1,18 @@
+# Never publish local signing material or build outputs
+*.p12
+*.pfx
+*.pass
+*.jks
+*.keystore
+*.pem
+*.key
+*.apk
+*.idsig
+*.aab
+local.properties
+.env
+.env.*
+build/
+__pycache__/
+*.py[cod]
+.DS_Store
