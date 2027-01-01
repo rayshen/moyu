@@ -1,5 +1,5 @@
 // The practice pad owns its pixels and gestures, leaving the real sheet alone.
-$('#artist').onclick=()=>{
+$('#guide').onclick=()=>{
  if(!ready||gesture)return
  const tips=['选一支蜡笔','画一条彩虹','点星星，填颜色','画好啦！']
  dialog('跟小浣熊画画',`

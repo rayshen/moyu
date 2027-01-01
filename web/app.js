@@ -41,21 +41,21 @@ function dialog(title,html){
  modal.scrollTop=0
 }
 // No network requests on startup. Only a user following a link leaves the page.
-if(!window.MoyuAndroid && location.hostname!=='appassets.androidplatform.net'){
- const about=$('#about')
- about.hidden=false
- about.onclick=()=>{
-  if(gesture||!ready)return
-  dialog('关于墨羽画板',`
-   <div class="about-card">
-    <img src="icon.png" alt="" width="76" height="76">
-    <div><strong>墨羽画板</strong><small>森林画室 · 1.3.1</small></div>
-   </div>
-   <p class="about-note">画作留在当前浏览器里。换到安卓应用前，记得把喜欢的画保存为图片。</p>
-   <a class="get-apk" href="https://github.com/rayshen/moyu/releases/latest/download/Moyu.apk" target="_blank" rel="noopener noreferrer">${icon('save')} 下载安卓版</a>
-   <p class="about-meta">Android 10 及以上 · APK 由 GitHub 提供</p>
-   <a class="source-link" href="https://github.com/rayshen/moyu" target="_blank" rel="noopener noreferrer">查看开源项目 ↗</a>`)
- }
+$('#artist').onclick=()=>{
+ if(gesture||!ready)return
+ const android=window.MoyuAndroid || location.hostname==='appassets.androidplatform.net'
+ const info=android
+  ? '<p class="about-note">画作保存在这台设备上。卸载应用前，记得把喜欢的画保存到相册。</p>'
+  : `<p class="about-note">画作留在当前浏览器里。换到安卓应用前，记得把喜欢的画保存为图片。</p>
+     <a class="get-apk" href="https://github.com/rayshen/moyu/releases/latest/download/Moyu.apk" target="_blank" rel="noopener noreferrer">${icon('save')} 下载安卓版</a>
+     <p class="about-meta">Android 10 及以上 · APK 由 GitHub 提供</p>
+     <a class="source-link" href="https://github.com/rayshen/moyu" target="_blank" rel="noopener noreferrer">查看开源项目 ↗</a>`
+ dialog('关于墨羽画板',`
+  <div class="about-card">
+   <img src="icon.png" alt="" width="76" height="76">
+   <div><strong>墨羽画板</strong><small>森林画室 · 1.3.2</small></div>
+  </div>
+  ${info}`)
 }
 function closeModal(){modal.close();content.replaceChildren()}
 $('#close').onclick=closeModal

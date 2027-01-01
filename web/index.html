@@ -13,7 +13,7 @@
 <body>
 <div id="grove" aria-hidden="true"></div>
 <header>
-  <h1><button id="artist" aria-label="跟小浣熊学画画" title="跟小浣熊学画画"><img src="plush.webp" alt=""></button><span class="brand">墨羽画板</span></h1>
+  <h1><button id="artist" aria-label="关于墨羽画板" title="关于墨羽画板" aria-haspopup="dialog"><img src="plush.webp" alt=""></button><span class="brand">墨羽画板</span></h1>
   <nav>
     <button data-mode="0" data-icon="pencil" class="on">自由画</button>
     <button data-mode="1" data-icon="book">填色本</button>
@@ -21,6 +21,7 @@
     <button data-mode="3" data-icon="learn">跟着学</button>
   </nav>
   <div id="actions">
+    <button id="guide" data-icon="rainbow" title="跟小浣熊画画" aria-haspopup="dialog">引导</button>
     <button id="gallery" data-icon="gallery">我的作品</button>
     <button id="save" data-icon="save">保存</button>
   </div>
@@ -47,7 +48,6 @@
       <button id="zoom" aria-label="专心画画" data-icon="expand"></button>
     </div>
     <button id="turn" aria-label="换画纸" title="换画纸"><span></span></button>
-    <button id="about" hidden aria-label="关于墨羽画板" title="关于墨羽画板"><span aria-hidden="true">i</span>关于</button>
     <div id="rubber" hidden data-icon="eraser"></div>
    </section>
   </div>

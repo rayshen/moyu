@@ -16,7 +16,7 @@ with sync_playwright() as p:
         tab.set_viewport_size(dict(width=width,height=height))
         tab.wait_for_timeout(180)
         before=tab.evaluate('exportImage()')
-        tap('#artist')
+        tap('#guide')
         assert tab.evaluate('document.querySelector(".host img").naturalWidth>0')
         assert tab.evaluate("modal.scrollHeight<=modal.clientHeight+1"),(width,height)
         if width==1280:tab.screenshot(path='../forest-guide.png')

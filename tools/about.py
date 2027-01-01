@@ -27,17 +27,31 @@ with sync_playwright() as p:
     wait("ready")
     shot("studio")
     before=page.evaluate("exportImage()")
-    for width,height in [(1200,800),(320,568),(390,844),(720,360),(804,850),(1024,768)]:
+    for width,height in [(1200,800),(320,568),(390,844),(720,360),(804,850),(1024,768),(375,812),(568,320),(1131,760)]:
         page.set_viewport_size({"width":width,"height":height})
         page.wait_for_timeout(150)
-        page.tap('#about')
+        assert page.evaluate('''()=>{
+            const box=s=>document.querySelector(s).getBoundingClientRect()
+            const guide=box('#guide'), gallery=box('#gallery'), save=box('#save')
+            return box('h1').right < guide.left && guide.right < gallery.left &&
+                gallery.right < save.left && save.right <= innerWidth &&
+                box('#save svg').height >= 18 && box('#guide svg').width >= 18 &&
+                [...document.querySelectorAll('header button')].every(b=>{
+                    const r=b.getBoundingClientRect()
+                    return b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))
+                })
+        }'''),(width,height)
+        page.tap('#guide')
+        assert page.is_visible('#practice')
+        page.tap('#close')
+        page.tap('#artist')
         assert page.locator('.get-apk').get_attribute("href") == "https://github.com/rayshen/moyu/releases/latest/download/Moyu.apk"
         assert page.locator('.source-link').get_attribute("href") == "https://github.com/rayshen/moyu"
         assert page.evaluate("modal.scrollHeight<=modal.clientHeight+1"),(width,height)
         if width==390:page.screenshot(path="../Moyu-about.png")
         page.tap('#close')
         page.tap('#zoom')
-        assert not page.is_visible('#about')
+        assert not page.is_visible('#artist') and not page.is_visible('#guide')
         page.tap('#zoom')
     page.set_viewport_size({"width":1200,"height":800})
     page.wait_for_timeout(200)
@@ -81,7 +95,11 @@ with sync_playwright() as p:
     page.add_init_script("window.MoyuAndroid={}")
     page.reload()
     wait("ready")
-    assert not page.is_visible("#about")
+    page.tap('#artist')
+    assert page.is_visible('.about-card') and not page.locator('#content a').count()
+    page.tap('#close')
+    page.tap('#guide')
+    assert page.is_visible('#practice')
     assert not external and not errors,(external,errors)
-    print("Web about, Android visibility, six sizes, drawing preservation and network isolation OK")
+    print("Web about, Android visibility, nine sizes, drawing preservation and network isolation OK")
     browser.close()
